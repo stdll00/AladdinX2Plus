@@ -34,19 +34,24 @@ python3 control.py --projector 192.0.2.10
 
 ## 分割 APK をインストール
 
-1. 初回は補助アプリをビルドします。JDK 17、Android SDK の Platform 32 と Build Tools 35.0.0、`zip` が必要です。Android SDK のインストール先を `ANDROID_SDK_ROOT` または `ANDROID_HOME` に設定してから実行します。
+1. [GitHub Actions のビルド一覧](https://github.com/stdll00/AladdinX2Plus/actions/workflows/build-apk.yml)から成功した実行を開き、Artifacts の `split-installer` をダウンロードして ZIP 内の `split-installer.apk` を取り出します。APK を「単体 APK」で本体に送信します。Actions では実行ごとに署名鍵が生成されるため、別の実行で作られた APK でインストール済みの補助アプリを上書き更新できません。
 
-   ```sh
-   sdkmanager "platforms;android-32" "build-tools;35.0.0"
-   ./android/build.sh
-   ```
-
-   ビルドで生成される `android/build/split-installer.apk` を「単体 APK」で本体に送信します。再ビルド時は、同じアプリとして更新できるよう生成されたローカル署名鍵を保管してください。
 2. 本体で「分割APKインストーラー」を開きます。コントロールページの「分割インストールの準備」に表示される中継 URL を入力し、「接続・更新」を選びます。PC の LAN IP や配信ポートを変更した場合は URL も更新します。
 3. 「分割 APK」で、同じアプリ・バージョン・署名のベース APK と、本体に合う必須の分割 APK をまとめて送信します。対応する APK 一式が入った ZIP 形式の `.apks` または `.apkm` も選べます。端末構成別の代替 APK が同梱されているアーカイブは、必要な APK だけを取り出して選択してください。本体に合う ABI、画面密度、必要な言語・機能の分割を含めます。上限は 64 APK と 128 MiB（アーカイブは展開前・展開後の両方）です。
 4. 補助アプリで「インストール」を選択します。初回は Android の設定で、この補助アプリからのインストールを許可します。Android の確認画面で承認すると、結果がページに表示されます。
 
 補助アプリは APK 一式を 1 つの [Android PackageInstaller セッション](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)に書き込みます。パッケージ名、バージョン、ベース APK の件数、分割名の重複を中継側で確認し、署名と端末との互換性を Android 側で検証します。
+
+### 補助アプリを手元でビルドする
+
+JDK 17、Android SDK の Platform 32 と Build Tools 35.0.0、`zip` が必要です。Android SDK のインストール先を `ANDROID_SDK_ROOT` または `ANDROID_HOME` に設定してから実行します。
+
+```sh
+sdkmanager "platforms;android-32" "build-tools;35.0.0"
+./android/build.sh
+```
+
+APK は `android/build/split-installer.apk` に生成されます。同じ署名で更新できるよう、ビルド時に生成されたローカル署名鍵を保管してください。
 
 ## LAN 通信仕様
 
