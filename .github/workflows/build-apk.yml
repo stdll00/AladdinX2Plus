@@ -28,7 +28,8 @@ jobs:
           java-version: '17'
 
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-32" "build-tools;35.0.0"
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-32" "build-tools;35.0.0"
 
       - name: Build and verify signed APK
         run: ./android/build.sh
