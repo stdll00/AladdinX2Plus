@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+/android/build/
+*.apk
+*.apkm
+*.apks
+*.jks
+*.keystore
+.env

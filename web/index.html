@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Aladdin X2 Plus | LAN コントロール</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="context">LAN コントロール</p>
+        <h1>Aladdin X2 Plus</h1>
+      </div>
+      <nav aria-label="ページ内メニュー">
+        <a href="#capture">画面取得</a><a href="#install">APK</a><a href="#spec">仕様</a>
+      </nav>
+    </header>
+    <div class="workspace">
+      <section class="panel" id="capture">
+        <div class="heading">
+          <h2>スクリーンショット</h2>
+          <button id="capture-button" class="primary" type="button">画面を取得</button>
+        </div>
+        <div class="preview">
+          <p id="placeholder">取得した画像をここに表示します</p>
+          <img id="image" alt="Aladdin X2 Plus のスクリーンショット" hidden>
+        </div>
+        <div class="result-line">
+          <p id="capture-status" role="status"></p>
+          <a id="save-image" hidden>画像を保存</a>
+        </div>
+      </section>
+      <section class="panel install" id="install">
+        <h2>APK インストール</h2>
+        <form id="single-form">
+          <label for="single-file">単体 APK</label>
+          <input id="single-file" type="file" accept=".apk" required>
+          <button type="submit">単体 APK を送信</button>
+        </form>
+        <form id="split-form">
+          <label for="split-files">分割 APK</label>
+          <p id="split-hint" class="note">ベースと分割 APK をまとめて選ぶか、1 個の .apks / .apkm を選びます。</p>
+          <input id="split-files" type="file" accept=".apk,.apks,.apkm" multiple required aria-describedby="split-hint">
+          <button type="submit">分割 APK を送信</button>
+        </form>
+        <div class="install-result">
+          <p id="install-status" role="status"></p>
+          <button id="cancel-job" type="button" hidden>分割転送を取り消す</button>
+        </div>
+        <details>
+          <summary>分割インストールの準備</summary>
+          <ol>
+            <li>同梱のソースから補助アプリをビルドし、単体 APK として本体に送信します。</li>
+            <li>本体で補助アプリを開き、次の中継 URL を登録します。<code id="relay-url"></code></li>
+            <li>このページから分割 APK を送信し、補助アプリと Android の確認画面でインストールを許可します。</li>
+          </ol>
+        </details>
+      </section>
+    </div>
+    <section class="panel" id="spec">
+      <div class="heading">
+        <h2>製品仕様</h2>
+        <button id="info-button" type="button">本体情報を取得</button>
+      </div>
+      <dl class="specs">
+        <div><dt>公称 OS</dt><dd>Android 9.0 <small>API 28</small></dd></div>
+        <div><dt>CPU</dt><dd>T950X2</dd></div>
+        <div><dt>メモリ / ストレージ</dt><dd>2 GB / 32 GB</dd></div>
+        <div><dt>投影 / 明るさ</dt><dd>1080p / 900 ANSI lm</dd></div>
+        <div><dt>無線</dt><dd>Wi-Fi 6 / Bluetooth 5.0</dd></div>
+      </dl>
+      <p id="info-status" role="status"></p>
+      <dl id="device-info" class="specs" hidden></dl>
+      <a href="https://www.aladdinx.jp/pages/aladdin-x2-plus-spec-use">メーカー公表仕様</a>
+    </section>
+  </main>
+</body>
+</html>
